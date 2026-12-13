@@ -1,0 +1,6 @@
+Django>=5.0
+Pillow>=10.0
+python-dotenv>=1.0
+# mysqlclient is only required if you set USE_MYSQL=True in your environment (see README.md).
+# It needs the MySQL client dev headers installed on your system to build.
+# mysqlclient>=2.2.0

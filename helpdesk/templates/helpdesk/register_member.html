@@ -1,0 +1,56 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}Register Member — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<a href="{% url 'manage_members' %}" class="btn ghost sm" style="margin-bottom:16px;">&larr; Back to Members</a>
+<div class="page-head">
+  <div><h2>Register a New Member</h2><p>They'll be given a default password and asked to set their own on first login.</p></div>
+</div>
+<div class="two-col">
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form.first_name.id_for_label }}">First name</label>
+          {{ form.first_name }}
+        </div>
+        <div class="field">
+          <label for="{{ form.last_name.id_for_label }}">Last name</label>
+          {{ form.last_name }}
+        </div>
+      </div>
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email address</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="alert alert-error" style="margin-top:6px;padding:8px 12px;">{{ form.email.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        <div class="hint">{{ form.username.help_text }}</div>
+        {% if form.username.errors %}<div class="alert alert-error" style="margin-top:6px;padding:8px 12px;">{{ form.username.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form.role.id_for_label }}">Role</label>
+          {{ form.role }}
+        </div>
+        <div class="field">
+          <label for="{{ form.department.id_for_label }}">Department</label>
+          {{ form.department }}
+        </div>
+      </div>
+      <button class="btn coral" type="submit">Register Member</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>What happens next</h3>
+    <div class="thread">
+      <div class="msg"><div class="who">Username</div>Chosen above — share it with the member along with the default password so they can log in.</div>
+      <div class="msg"><div class="who">Default password</div><span class="mono">kwale2026</span> — they'll be required to change it the moment they log in.</div>
+      <div class="msg"><div class="who">Duplicate emails or usernames</div>Each account needs a unique email address and username; the form will flag either if already in use.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

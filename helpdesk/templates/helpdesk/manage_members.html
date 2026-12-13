@@ -1,0 +1,46 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}Members — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h2>Members</h2><p>Everyone registered in the system.</p></div>
+  <a href="{% url 'register_member' %}" class="btn coral">+ Register Member</a>
+</div>
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if not members %}
+    <div class="empty"><div class="big">👤</div>No members registered yet.</div>
+  {% else %}
+  <table>
+    <thead><tr>
+      <th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th></th>
+    </tr></thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td style="display:flex;align-items:center;gap:8px;">
+          {% if m.profile.avatar %}
+            <img src="{{ m.profile.avatar.url }}" class="avatar" style="object-fit:cover;">
+          {% else %}
+            <span class="avatar">{{ m.first_name|slice:":1" }}{{ m.last_name|slice:":1" }}</span>
+          {% endif %}
+          {{ m.get_full_name|default:m.username }}
+        </td>
+        <td class="mono">{{ m.username }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.profile.get_role_display|default:"—" }}</td>
+        <td>{{ m.profile.department.name|default:"—" }}</td>
+        <td>
+          {% if m.is_active %}<span class="badge status-resolved">Active</span>{% else %}<span class="badge status-closed">Disabled</span>{% endif %}
+          {% if m.profile.must_change_password %}<span class="badge status-amber" style="background:var(--amber-bg);color:var(--amber);">Default password</span>{% endif %}
+        </td>
+        <td style="white-space:nowrap;">
+          <a href="{% url 'edit_member' m.pk %}" class="btn ghost sm">Edit</a>
+          <a href="{% url 'reset_member_password' m.pk %}" class="btn ghost sm"
+             onclick="return confirm('Reset {{ m.get_full_name|default:m.username }}\'s password to the default (kwale2026)?');">Reset Password</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

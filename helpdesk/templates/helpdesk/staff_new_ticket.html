@@ -1,0 +1,44 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}Submit a Ticket — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h2>Submit a Support Ticket</h2><p>Describe the ICT problem you're experiencing and the team will pick it up.</p></div>
+</div>
+<div class="two-col">
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="field-row">
+        <div class="field">
+          <label for="{{ form.category.id_for_label }}">Category</label>
+          {{ form.category }}
+        </div>
+        <div class="field">
+          <label for="{{ form.priority.id_for_label }}">Priority</label>
+          {{ form.priority }}
+        </div>
+      </div>
+      <div class="field">
+        <label for="{{ form.subject.id_for_label }}">Subject</label>
+        {{ form.subject }}
+      </div>
+      <div class="field">
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+      </div>
+      <div class="field">
+        <label for="{{ form.attachment.id_for_label }}">Attachment (optional)</label>
+        {{ form.attachment }}
+      </div>
+      <button class="btn coral" type="submit">Submit Ticket</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Before you submit</h3>
+    <div class="thread">
+      <div class="msg"><div class="who">Choose the right priority</div>Critical = you cannot work at all. High = major impact. Medium = partial impact, workaround exists. Low = minor inconvenience.</div>
+      <div class="msg"><div class="who">Response times</div>Critical issues are typically picked up within the hour during office hours; other tickets are triaged daily.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

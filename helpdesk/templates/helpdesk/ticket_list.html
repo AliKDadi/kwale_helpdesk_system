@@ -1,0 +1,36 @@
+{% extends "helpdesk/base.html" %}
+{% load helpdesk_extras %}
+{% block title %}{{ title }} — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h2>{{ title }}</h2><p>{{ subtitle }}</p></div>
+</div>
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if not tickets %}
+    <div class="empty"><div class="big">📭</div>No tickets here yet.</div>
+  {% else %}
+  <table>
+    <thead><tr>
+      <th>Ticket</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Updated</th>
+    </tr></thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr class="row" onclick="window.location='{% url 'ticket_detail' t.pk %}'">
+        <td class="ref">{{ t.ref }}</td>
+        <td>{{ t.subject }}</td>
+        <td>{{ t.category.name }}</td>
+        <td>
+          <span class="pri">
+            <span class="dot {{ t.priority|priority_dot }}"></span>
+            {{ t.priority }}
+          </span>
+        </td>
+        <td><span class="badge status-{{ t.status|status_class }}">{{ t.status }}</span></td>
+        <td style="color:var(--ink-soft);font-size:12.5px;">{{ t.updated_at|timesince }} ago</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

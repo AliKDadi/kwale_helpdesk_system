@@ -1,0 +1,31 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}Categories &amp; Priorities — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head"><div><h2>Categories &amp; Priority Definitions</h2><p>Reference used when staff submit a ticket.</p></div></div>
+<div class="two-col">
+  <div class="card">
+    <h3>Ticket Categories</h3>
+    <table>
+      <thead><tr><th>Category</th><th>Example issues</th></tr></thead>
+      <tbody>
+        <tr><td>Hardware</td><td>Computer, printer, or peripheral malfunction</td></tr>
+        <tr><td>Network</td><td>No internet/intranet connectivity, slow network</td></tr>
+        <tr><td>Software</td><td>Application errors, installation requests</td></tr>
+        <tr><td>Account</td><td>Password resets, account lockouts</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Priority Levels</h3>
+    <table>
+      <thead><tr><th>Priority</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pri"><span class="dot crit"></span>Critical</span></td><td>Complete inability to work; affects multiple users</td></tr>
+        <tr><td><span class="pri"><span class="dot high"></span>High</span></td><td>Significant impact on one user's ability to work</td></tr>
+        <tr><td><span class="pri"><span class="dot med"></span>Medium</span></td><td>Partial impact; workaround available</td></tr>
+        <tr><td><span class="pri"><span class="dot low"></span>Low</span></td><td>Minor inconvenience</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

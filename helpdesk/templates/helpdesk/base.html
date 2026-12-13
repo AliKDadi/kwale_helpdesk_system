@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Kwale County ICT Help Desk{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'helpdesk/css/style.css' %}">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CK</div>
+    <div class="brand-text">
+      <h1>Kwale County ICT Help Desk</h1>
+      <p>Ticketing &amp; Support Management — ICT Department</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="{% url 'edit_profile' %}" class="persona-chip">
+      {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="" class="avatar" style="object-fit:cover;">
+      {% else %}
+        <span class="avatar">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</span>
+      {% endif %}
+      <span>
+        <span class="who" style="display:block;">{{ user.get_full_name|default:user.username }}</span>
+        <span class="role">{{ profile.get_role_display|default:"" }}</span>
+      </span>
+    </a>
+    <a href="{% url 'change_password' %}" class="logout-link">Change Password</a>
+    <form action="{% url 'logout' %}" method="post" style="margin:0;">
+      {% csrf_token %}
+      <button type="submit" class="logout-link" style="background:none;border:none;cursor:pointer;font-family:inherit;">Log out</button>
+    </form>
+  </div>
+</div>
+<div class="navwrap">
+  <div class="nav">
+    {% if is_employee %}
+      <a class="navtab {% if active_tab == 'new' %}active{% endif %}" href="{% url 'employee_new_ticket' %}">New Ticket</a>
+      <a class="navtab {% if active_tab == 'mine' %}active{% endif %}" href="{% url 'employee_my_tickets' %}">My Tickets</a>
+    {% elif is_technician %}
+      <a class="navtab {% if active_tab == 'queue' %}active{% endif %}" href="{% url 'technician_queue' %}">My Queue</a>
+      <a class="navtab {% if active_tab == 'open' %}active{% endif %}" href="{% url 'technician_open' %}">All Open Tickets</a>
+    {% elif is_admin_role %}
+      <a class="navtab {% if active_tab == 'dashboard' %}active{% endif %}" href="{% url 'admin_dashboard' %}">Dashboard</a>
+      <a class="navtab {% if active_tab == 'all' %}active{% endif %}" href="{% url 'admin_all_tickets' %}">All Tickets</a>
+      <a class="navtab {% if active_tab == 'members' %}active{% endif %}" href="{% url 'manage_members' %}">Members</a>
+      <a class="navtab {% if active_tab == 'categories' %}active{% endif %}" href="{% url 'admin_categories' %}">Categories &amp; Priorities</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<div class="page">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

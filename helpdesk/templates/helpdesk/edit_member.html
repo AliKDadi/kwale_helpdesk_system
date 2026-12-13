@@ -1,0 +1,26 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}Edit {{ member.get_full_name }} — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<a href="{% url 'manage_members' %}" class="btn ghost sm" style="margin-bottom:16px;">&larr; Back to Members</a>
+<div class="page-head">
+  <div><h2>Edit {{ member.get_full_name|default:member.username }}</h2><p>{{ member.email }}</p></div>
+</div>
+<div class="card" style="max-width:480px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ form.role.id_for_label }}">Role</label>
+      {{ form.role }}
+    </div>
+    <div class="field">
+      <label for="{{ form.department.id_for_label }}">Department</label>
+      {{ form.department }}
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:8px;">
+      {{ form.is_active }}
+      <label for="{{ form.is_active.id_for_label }}" style="margin:0;">Account active</label>
+    </div>
+    <button class="btn coral" type="submit">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

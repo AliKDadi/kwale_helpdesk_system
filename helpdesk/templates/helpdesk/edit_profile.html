@@ -1,0 +1,46 @@
+{% extends "helpdesk/base.html" %}
+{% block title %}My Profile — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h2>My Profile</h2><p>Update your personal information and profile picture.</p></div>
+</div>
+<div class="card" style="max-width:480px;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    {% if user.profile.avatar %}
+      <img src="{{ user.profile.avatar.url }}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;">
+    {% else %}
+      <div class="avatar" style="width:64px;height:64px;font-size:22px;">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</div>
+    {% endif %}
+    <div>
+      <div style="font-weight:700;color:var(--teal-900);">{{ user.get_full_name|default:user.username }}</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);">{{ user.profile.get_role_display }} &middot; {{ user.profile.department.name|default:"No department" }}</div>
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="field-row">
+      <div class="field">
+        <label for="{{ form.first_name.id_for_label }}">First name</label>
+        {{ form.first_name }}
+      </div>
+      <div class="field">
+        <label for="{{ form.last_name.id_for_label }}">Last name</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="{{ form.email.id_for_label }}">Email address</label>
+      {{ form.email }}
+      {% if form.email.errors %}<div class="alert alert-error" style="margin-top:6px;padding:8px 12px;">{{ form.email.errors.0 }}</div>{% endif %}
+    </div>
+    <div class="field">
+      <label for="{{ form.avatar.id_for_label }}">Profile picture</label>
+      {{ form.avatar }}
+      <div class="hint">JPG or PNG, ideally square.</div>
+    </div>
+    <button class="btn coral" type="submit">Save Changes</button>
+    <a href="{% url 'change_password' %}" class="btn ghost" style="margin-left:8px;">Change Password</a>
+  </form>
+</div>
+{% endblock %}

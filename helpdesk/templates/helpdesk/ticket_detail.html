@@ -1,0 +1,72 @@
+{% extends "helpdesk/base.html" %}
+{% load helpdesk_extras %}
+{% block title %}{{ ticket.ref }} — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<a href="javascript:history.back()" class="btn ghost sm" style="margin-bottom:16px;">&larr; Back</a>
+
+<div class="card" style="max-width:640px;">
+  <div class="ref" style="font-size:13px;">{{ ticket.ref }}</div>
+  <h3 style="font-size:19px;margin:4px 0 10px;color:var(--teal-900);">{{ ticket.subject }}</h3>
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <span class="badge status-{{ ticket.status|status_class }}">{{ ticket.status }}</span>
+    <span class="pri"><span class="dot {{ ticket.priority|priority_dot }}"></span>{{ ticket.priority }}</span>
+  </div>
+
+  <div class="meta-row"><span>Submitted by</span><b>{{ ticket.created_by.get_full_name|default:ticket.created_by.username }} &middot; {{ ticket.department.name|default:"—" }}</b></div>
+  <div class="meta-row"><span>Category</span><b>{{ ticket.category.name }}</b></div>
+  <div class="meta-row"><span>Assigned to</span><b>{{ ticket.assigned_to.get_full_name|default:"Unassigned" }}</b></div>
+  <div class="meta-row"><span>Created</span><b>{{ ticket.created_at|date:"d M Y, H:i" }}</b></div>
+  {% if ticket.resolved_at %}<div class="meta-row"><span>Resolved</span><b>{{ ticket.resolved_at|date:"d M Y, H:i" }}</b></div>{% endif %}
+  {% if ticket.attachment %}<div class="meta-row"><span>Attachment</span><b><a href="{{ ticket.attachment.url }}" target="_blank">Download</a></b></div>{% endif %}
+
+  <div style="margin-top:14px;">
+    <label>Description</label>
+    <div class="msg">{{ ticket.description }}</div>
+  </div>
+
+  {% if ticket.comments.all %}
+  <div style="margin-top:14px;">
+    <label>Activity &amp; Notes</label>
+    <div class="thread">
+      {% for c in ticket.comments.all %}
+        <div class="msg">
+          <div class="who">{{ c.author.get_full_name|default:c.author.username }}</div>
+          {{ c.text }}
+          <div class="when">{{ c.created_at|date:"d M Y, H:i" }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if can_assign %}
+  <form method="post" style="margin-top:16px;">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ assign_form.technician.id_for_label }}">Assign to technician</label>
+      {{ assign_form.technician }}
+    </div>
+    <button class="btn coral sm" type="submit" name="assign_submit" value="1">Update Assignment</button>
+  </form>
+  {% endif %}
+
+  {% if can_act %}
+  <form method="post" style="margin-top:16px;">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ update_form.status.id_for_label }}">Update status</label>
+      {{ update_form.status }}
+    </div>
+    <div class="field">
+      <label for="{{ update_form.note.id_for_label }}">Add a note</label>
+      {{ update_form.note }}
+    </div>
+    <button class="btn coral sm" type="submit" name="update_submit" value="1">Save Update</button>
+  </form>
+  {% endif %}
+
+  {% if is_employee and ticket.created_by_id == user.id %}
+    <div class="hint" style="margin-top:14px;">You'll be notified here when a technician updates this ticket.</div>
+  {% endif %}
+</div>
+{% endblock %}

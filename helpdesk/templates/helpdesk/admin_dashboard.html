@@ -1,0 +1,41 @@
+{% extends "helpdesk/base.html" %}
+{% load helpdesk_extras %}
+{% block title %}Dashboard — Kwale ICT Help Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h2>Administrator Dashboard</h2><p>Overview of ICT support activity across the county.</p></div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Open Tickets</div><div class="value">{{ open_count }}</div></div>
+  <div class="kpi green"><div class="label">Resolved / Closed</div><div class="value">{{ resolved_count }}</div></div>
+  <div class="kpi coral"><div class="label">Avg. Resolution Time</div><div class="value">{% if avg_hours %}{{ avg_hours }}h{% else %}—{% endif %}</div></div>
+  <div class="kpi red"><div class="label">Critical (Open)</div><div class="value">{{ critical_open }}</div></div>
+</div>
+<div class="two-col">
+  <div class="card">
+    <h3>Tickets by Category</h3>
+    <div class="bars">
+      {% for c in by_category %}
+        <div class="bar-col">
+          <div class="bar" style="height:{% widthratio c.total max_cat 100 %}%;"><div class="num">{{ c.total }}</div></div>
+          <div class="bar-label">{{ c.name }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <h3>Recent Activity</h3>
+    <div class="thread">
+      {% for t in recent %}
+        <div class="msg">
+          <div class="who"><a href="{% url 'ticket_detail' t.pk %}" style="color:inherit;text-decoration:none;">{{ t.ref }} — {{ t.subject }}</a></div>
+          <span class="badge status-{{ t.status|status_class }}">{{ t.status }}</span>
+          <span class="when" style="margin-left:8px;">{{ t.updated_at|timesince }} ago</span>
+        </div>
+      {% empty %}
+        <div class="hint">No activity yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
