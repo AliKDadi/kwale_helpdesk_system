@@ -4,6 +4,7 @@ db.sqlite3
 staticfiles/
 media/
 .env
+.env.example
 .venv/
 venv/
 *.log
